@@ -463,7 +463,14 @@ def main():
         app = FastAPI(title="glama-status-mcp")
         app.add_middleware(
             CORSMiddleware,
-            allow_origins=["*"],
+            allow_origins=[
+                "http://127.0.0.1:11073",
+                "http://localhost:11073",
+                "tauri://localhost",
+                "http://tauri.localhost",
+                "https://tauri.localhost",
+            ],
+            allow_credentials=True,
             allow_methods=["*"],
             allow_headers=["*"],
         )
